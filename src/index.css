@@ -50,83 +50,83 @@
 
 :root {
   color-scheme: light;
-  --background: #f4fcfe;
-  --foreground: #03045e;
+  --background: #ffffff;
+  --foreground: #020638;
 
-  --card: #effafd;
-  --card-foreground: #03045e;
+  --card: #f0f8fc;
+  --card-foreground: #020638;
 
-  --popover: #f4fcfe;
-  --popover-foreground: #03045e;
+  --popover: #ffffff;
+  --popover-foreground: #020638;
 
-  --primary: #023e8a;
-  --primary-foreground: #f4fcfe;
+  --primary: #023070;
+  --primary-foreground: #ffffff;
 
-  --secondary: #ade8f4;
-  --secondary-foreground: #03045e;
+  --secondary: #cceef7;
+  --secondary-foreground: #020638;
 
-  --muted: #dff6fb;
-  --muted-foreground: #005a77;
+  --muted: #e3f3fa;
+  --muted-foreground: #0a4663;
 
-  --accent: #90e0ef;
-  --accent-foreground: #03045e;
+  --accent: #bae6f5;
+  --accent-foreground: #020638;
 
-  --destructive: oklch(0.577 0.245 27.325);
+  --destructive: oklch(0.505 0.213 27.518);
 
-  --border: #03045e;
-  --input: #ade8f4;
-  --ring: #0077b6;
+  --border: #0a3d62;
+  --input: #0a4663;
+  --ring: #005f99;
 
-  --chart-1: #03045e;
-  --chart-2: #023e8a;
-  --chart-3: #0077b6;
-  --chart-4: #0096c7;
-  --chart-5: #00b4d8;
+  --chart-1: #020638;
+  --chart-2: #023070;
+  --chart-3: #005f99;
+  --chart-4: #0077b6;
+  --chart-5: #0096c7;
 
   --radius: 0.625rem;
 
-  --sidebar: #caf0f8;
-  --sidebar-foreground: #03045e;
-  --sidebar-primary: #023e8a;
-  --sidebar-primary-foreground: #f4fcfe;
-  --sidebar-accent: #90e0ef;
-  --sidebar-accent-foreground: #03045e;
-  --sidebar-border: #90e0ef;
-  --sidebar-ring: #0077b6;
+  --sidebar: #e3f3fa;
+  --sidebar-foreground: #020638;
+  --sidebar-primary: #023070;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #bae6f5;
+  --sidebar-accent-foreground: #020638;
+  --sidebar-border: #0a3d62;
+  --sidebar-ring: #005f99;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: oklch(0.12 0 0);
+  --foreground: oklch(0.99 0 0);
+  --card: oklch(0.18 0 0);
+  --card-foreground: oklch(0.99 0 0);
+  --popover: oklch(0.18 0 0);
+  --popover-foreground: oklch(0.99 0 0);
+  --primary: oklch(0.95 0 0);
+  --primary-foreground: oklch(0.14 0 0);
+  --secondary: oklch(0.28 0 0);
+  --secondary-foreground: oklch(0.99 0 0);
+  --muted: oklch(0.24 0 0);
+  --muted-foreground: oklch(0.82 0 0);
+  --accent: oklch(0.3 0 0);
+  --accent-foreground: oklch(0.99 0 0);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --border: oklch(1 0 0 / 28%);
+  --input: oklch(1 0 0 / 35%);
+  --ring: oklch(0.75 0 0);
+  --chart-1: oklch(0.9 0 0);
+  --chart-2: oklch(0.7 0 0);
+  --chart-3: oklch(0.55 0 0);
+  --chart-4: oklch(0.45 0 0);
+  --chart-5: oklch(0.35 0 0);
+  --sidebar: oklch(0.18 0 0);
+  --sidebar-foreground: oklch(0.99 0 0);
+  --sidebar-primary: oklch(0.6 0.22 264.376);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.3 0 0);
+  --sidebar-accent-foreground: oklch(0.99 0 0);
+  --sidebar-border: oklch(1 0 0 / 28%);
+  --sidebar-ring: oklch(0.75 0 0);
 }
 
 @layer base {
@@ -138,27 +138,5 @@
   }
   html {
     @apply font-sans;
-  }
-}
-
-@keyframes projects-intro-number {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.88);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.projects-intro-number {
-  animation: projects-intro-number 450ms ease-out both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .projects-intro-number {
-    animation: none;
   }
 }
