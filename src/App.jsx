@@ -1,9 +1,8 @@
-import { lazy, Suspense, useCallback, useState } from "react";
-import { Route, Routes, useLocation, useNavigate } from "react-router";
+import { lazy, Suspense } from "react";
+import { Route, Routes } from "react-router";
 
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import ProjectsIntro from "@/components/projects/ProjectsIntro";
 import ChatbotWidget from "@/components/layout/ChatbotWidget";
 
 const SiteBackground = lazy(() => import("@/components/layout/SiteBackground"));
@@ -15,58 +14,15 @@ const Contact = lazy(() => import("@/pages/Contact"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 const Education = lazy(() => import("@/pages/Education"));
 
-const INTRO_STORAGE_KEY = "portfolio:projects-intro-seen";
-
 export default function App() {
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  const [introLocationKey, setIntroLocationKey] = useState(null);
-
-  const [introSeen, setIntroSeen] = useState(() => {
-    try {
-      return sessionStorage.getItem(INTRO_STORAGE_KEY) === "true";
-    } catch {
-      return false;
-    }
-  });
-
-  const showIntro = introLocationKey === location.key;
-
-  const openProjects = useCallback(() => {
-    if (
-      introSeen ||
-      location.pathname === "/projetos" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      navigate("/projetos");
-      return;
-    }
-
-    setIntroLocationKey(location.key);
-  }, [introSeen, location.key, location.pathname, navigate]);
-
-  const finishIntro = useCallback(() => {
-    setIntroLocationKey(null);
-    setIntroSeen(true);
-
-    try {
-      sessionStorage.setItem(INTRO_STORAGE_KEY, "true");
-    } catch {
-      // Mantém a preferência no estado enquanto o app estiver aberto.
-    }
-
-    navigate("/projetos");
-  }, [navigate]);
-
   return (
     <div className="relative isolate min-h-screen bg-background text-foreground">
       <Suspense fallback={null}>
-        <SiteBackground speed={32} opacity={0.4} />
+        <SiteBackground speed={32} opacity={0.2} />
       </Suspense>
 
       <div className="relative z-10 flex min-h-screen flex-col">
-        <Header onProjectsClick={openProjects} />
+        <Header />
 
         <div className="flex-1">
           <Suspense
@@ -79,10 +35,7 @@ export default function App() {
             }
           >
             <Routes>
-              <Route
-                path="/"
-                element={<Home onProjectsClick={openProjects} />}
-              />
+              <Route path="/" element={<Home />} />
 
               <Route path="/projetos" element={<Projects />} />
 
@@ -100,8 +53,7 @@ export default function App() {
         <Footer />
       </div>
 
-      {!showIntro && <ChatbotWidget />}
-      {showIntro && <ProjectsIntro onFinish={finishIntro} />}
+      <ChatbotWidget />
     </div>
   );
 }

@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { NavLink } from "react-router";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 import Logo from "@/components/layout/Logo";
-import ThemeToggle from '@/components/layout/ThemeToggle'
+import ThemeToggle from "@/components/layout/ThemeToggle";
 import {
   Sheet,
   SheetClose,
@@ -15,15 +15,14 @@ import {
 } from "@/components/ui/sheet";
 
 const navigation = [
-  { to: '/', label: 'Início' },
-  { to: '/projetos', label: 'Projetos' },
-  { to: '/formacao', label: 'Formação' },
-  { to: '/contato', label: 'Contato' },
-]
+  { to: "/", label: "Início" },
+  { to: "/projetos", label: "Projetos" },
+  { to: "/formacao", label: "Formação" },
+  { to: "/contato", label: "Contato" },
+];
 
-export default function Header({ onProjectsClick }) {
+export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const pendingProjectsRef = useRef(false);
 
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 768px)");
@@ -41,7 +40,7 @@ export default function Header({ onProjectsClick }) {
     };
   }, []);
 
-  function handleNavigation(event, to, mobile = false) {
+  function handleMobileNavigation(event) {
     // Mantém o comportamento de abrir links em outra aba.
     if (
       event.defaultPrevented ||
@@ -54,32 +53,7 @@ export default function Header({ onProjectsClick }) {
       return;
     }
 
-    if (to !== "/projetos" || !onProjectsClick) {
-      if (mobile) {
-        pendingProjectsRef.current = false;
-        setMenuOpen(false);
-      }
-
-      return;
-    }
-
-    event.preventDefault();
-
-    // Aguarda o menu mobile fechar antes de abrir a introdução.
-    if (mobile && menuOpen) {
-      pendingProjectsRef.current = true;
-      setMenuOpen(false);
-      return;
-    }
-
-    onProjectsClick();
-  }
-
-  function handleMenuAnimationComplete(open) {
-    if (!open && pendingProjectsRef.current) {
-      pendingProjectsRef.current = false;
-      onProjectsClick?.();
-    }
+    setMenuOpen(false);
   }
 
   return (
@@ -97,7 +71,6 @@ export default function Header({ onProjectsClick }) {
               key={to}
               to={to}
               end={to === "/"}
-              onClick={(event) => handleNavigation(event, to)}
               className={({ isActive }) =>
                 [
                   "inline-flex min-h-11 items-center rounded-lg px-4",
@@ -118,11 +91,7 @@ export default function Header({ onProjectsClick }) {
         <ThemeToggle />
 
         {/* Menu mobile */}
-        <Sheet
-          open={menuOpen}
-          onOpenChange={setMenuOpen}
-          onOpenChangeComplete={handleMenuAnimationComplete}
-        >
+        <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger
             aria-label="Abrir menu de navegação"
             className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-border transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring md:hidden"
@@ -161,7 +130,7 @@ export default function Header({ onProjectsClick }) {
                   key={to}
                   to={to}
                   end={to === "/"}
-                  onClick={(event) => handleNavigation(event, to, true)}
+                  onClick={handleMobileNavigation}
                   className={({ isActive }) =>
                     [
                       "flex min-h-14 items-center justify-between",
