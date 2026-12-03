@@ -11,7 +11,7 @@ export default function Logo() {
         aria-hidden="true"
         className="bg-brand relative flex size-10 shrink-0 items-center justify-center rounded-xl text-[0.95rem] font-black tracking-tighter text-white shadow-[0_6px_16px_-6px] shadow-primary/60 transition-transform duration-300 group-hover:-rotate-6"
       >
-        AK
+        <span>AK</span>
         <span className="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full border-2 border-background bg-brand-cyan" />
       </span>
 

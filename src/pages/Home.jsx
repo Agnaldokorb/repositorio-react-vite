@@ -25,7 +25,7 @@ export default function Home() {
                 <Sparkles className="size-3" aria-hidden="true" />
                 Olá!
               </span>
-              Eu sou Agnaldo Korb
+              <span>Eu sou Agnaldo Korb</span>
             </p>
 
             <h1

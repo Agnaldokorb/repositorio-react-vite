@@ -184,65 +184,59 @@
   background-image: var(--brand-gradient);
 }
 
-/* Botão principal com o brilho da marca */
-@utility btn-primary {
-  display: inline-flex;
-  min-height: 3rem;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: var(--radius-xl);
-  background-color: var(--primary);
-  padding: 0.75rem 1.5rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--primary-foreground);
-  box-shadow:
-    0 1px 0 0 oklch(1 0 0 / 18%) inset,
-    0 8px 24px -8px color-mix(in oklch, var(--primary) 60%, transparent);
-  transition:
-    transform 150ms ease,
-    box-shadow 150ms ease,
-    background-color 150ms ease;
+/* Botões da marca (camada components: utilitários podem sobrescrever) */
+@layer components {
+  .btn-primary,
+  .btn-outline {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-xl);
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
 
-  &:hover {
+  /* Botão principal com o brilho da marca */
+  .btn-primary {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow:
+      0 1px 0 0 oklch(1 0 0 / 18%) inset,
+      0 8px 24px -8px color-mix(in oklch, var(--primary) 60%, transparent);
+    transition:
+      transform 150ms ease,
+      box-shadow 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .btn-primary:hover {
     background-color: color-mix(in oklch, var(--primary) 90%, black);
     box-shadow:
       0 1px 0 0 oklch(1 0 0 / 18%) inset,
       0 12px 28px -8px color-mix(in oklch, var(--primary) 70%, transparent);
   }
 
-  &:focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 4px;
+  /* Botão secundário com contorno */
+  .btn-outline {
+    border: 1px solid var(--border);
+    background-color: color-mix(in oklch, var(--card) 70%, transparent);
+    color: var(--foreground);
+    backdrop-filter: blur(8px);
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
   }
-}
 
-/* Botão secundário com contorno */
-@utility btn-outline {
-  display: inline-flex;
-  min-height: 3rem;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--border);
-  background-color: color-mix(in oklch, var(--card) 70%, transparent);
-  padding: 0.75rem 1.5rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--foreground);
-  backdrop-filter: blur(8px);
-  transition:
-    border-color 150ms ease,
-    background-color 150ms ease;
-
-  &:hover {
+  .btn-outline:hover {
     border-color: color-mix(in oklch, var(--primary) 40%, var(--border));
     background-color: var(--muted);
   }
 
-  &:focus-visible {
+  .btn-primary:focus-visible,
+  .btn-outline:focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 4px;
   }
