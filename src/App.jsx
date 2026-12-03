@@ -6,8 +6,7 @@ import Footer from "@/components/layout/Footer";
 import ChatbotWidget from "@/components/layout/ChatbotWidget";
 import ErrorBoundary from "@/components/layout/ErrorBoundary";
 import RouteErrorFallback from "@/components/layout/RouteErrorFallback";
-
-const SiteBackground = lazy(() => import("@/components/layout/SiteBackground"));
+import SiteBackground from "@/components/layout/SiteBackground";
 
 const Home = lazy(() => import("@/pages/Home"));
 const Projects = lazy(() => import("@/pages/Projects"));
@@ -21,11 +20,7 @@ export default function App() {
 
   return (
     <div className="relative isolate min-h-screen bg-background text-foreground">
-      <ErrorBoundary>
-        <Suspense fallback={null}>
-          <SiteBackground />
-        </Suspense>
-      </ErrorBoundary>
+      <SiteBackground />
 
       <div className="relative z-10 flex min-h-screen flex-col">
         <Header />
