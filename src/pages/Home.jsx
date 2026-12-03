@@ -1,9 +1,11 @@
 import { Link } from "react-router";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 
 import ProjectsGrid from "@/components/projects/ProjectsGrid";
 import { useProjects } from "@/hooks/useProjects";
 import MinhaImagem from "@/components/layout/minhaImagem";
+
+const stack = ["React", "JavaScript", "Tailwind CSS", "Supabase", "Vite"];
 
 export default function Home() {
   const { projects, loading, error } = useProjects();
@@ -15,42 +17,60 @@ export default function Home() {
   return (
     <main>
       {/* Apresentação */}
-      <section aria-labelledby="intro-title" className="border-b border-border">
-        <div className="mx-auto grid max-w-5xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.4fr_1fr]">
-          <div className="space-y-6">
-            <p className="text-sm font-medium tracking-wide text-muted-foreground">
-              OLÁ, EU SOU AGNALDO KORB
+      <section aria-labelledby="intro-title">
+        <div className="mx-auto grid max-w-6xl items-center gap-16 px-4 pt-14 pb-20 sm:px-6 md:pt-20 md:pb-28 lg:grid-cols-[1.35fr_1fr]">
+          <div className="space-y-7">
+            <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 py-1 pr-3 pl-1 text-xs font-medium text-muted-foreground backdrop-blur-sm">
+              <span className="bg-brand inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.7rem] font-semibold text-white">
+                <Sparkles className="size-3" aria-hidden="true" />
+                Olá!
+              </span>
+              Eu sou Agnaldo Korb
             </p>
 
             <h1
               id="intro-title"
-              className="max-w-2xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
+              className="max-w-2xl text-4xl leading-[1.05] font-bold tracking-tighter sm:text-5xl lg:text-[4rem]"
             >
-              Conheça meu trabalho, projeto por projeto.
+              Transformo ideias em{" "}
+              <span className="text-brand">aplicações web</span> modernas.
             </h1>
 
             <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Este é meu espaço para apresentar o que estou construindo,
-              compartilhar aprendizados e criar novas conexões.
+              Desenvolvo sites e sistemas responsivos, rápidos e acessíveis.
+              Aqui eu mostro o que estou construindo, compartilho aprendizados
+              e abro espaço para novas conexões.
             </p>
 
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Link
-                to="/projetos"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-              >
+              <Link to="/projetos" className="btn-primary group">
                 Conhecer projetos
-                <ArrowRight className="size-4" aria-hidden="true" />
+                <ArrowRight
+                  className="size-4 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </Link>
 
-              <Link
-                to="/contato"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border px-6 py-3 text-sm font-semibold transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-              >
+              <Link to="/contato" className="btn-outline">
                 Entrar em contato
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </Link>
             </div>
+
+            <ul
+              aria-label="Tecnologias que utilizo"
+              className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 font-mono text-xs text-muted-foreground"
+            >
+              {stack.map((item) => (
+                <li key={item} className="flex items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="size-1.5 rounded-full bg-brand-cyan"
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Identidade visual */}
@@ -61,17 +81,15 @@ export default function Home() {
       {/* Projetos em destaque */}
       <section
         aria-labelledby="projects-title"
-        className="mx-auto max-w-5xl px-4 py-12 sm:px-6 md:py-16"
+        className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16"
       >
-        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-3">
-            <p className="text-sm text-muted-foreground">
-              Do planejamento à prática
-            </p>
+            <p className="eyebrow">Do planejamento à prática</p>
 
             <h2
               id="projects-title"
-              className="text-2xl font-bold tracking-tight sm:text-3xl"
+              className="text-3xl font-bold tracking-tight sm:text-4xl"
             >
               Projetos em destaque
             </h2>
@@ -79,10 +97,13 @@ export default function Home() {
 
           <Link
             to="/projetos"
-            className="inline-flex min-h-11 items-center gap-2 self-start rounded-lg text-sm font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            className="group inline-flex min-h-11 items-center gap-2 self-start rounded-lg text-sm font-semibold text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:self-auto"
           >
             Ver todos os projetos
-            <ArrowRight className="size-4" aria-hidden="true" />
+            <ArrowRight
+              className="size-4 transition-transform group-hover:translate-x-1"
+              aria-hidden="true"
+            />
           </Link>
         </div>
 
@@ -97,30 +118,46 @@ export default function Home() {
       {/* Convite para contato */}
       <section
         aria-labelledby="contact-title"
-        className="mx-auto max-w-5xl px-4 pb-16 pt-4 sm:px-6 md:pb-24"
+        className="mx-auto max-w-6xl px-4 pt-8 pb-20 sm:px-6 md:pb-28"
       >
-        <div className="flex flex-col gap-6 rounded-2xl border border-border bg-muted/40 p-6 sm:p-10 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-lg space-y-3">
-            <h2
-              id="contact-title"
-              className="text-2xl font-bold tracking-tight"
+        <div className="bg-brand relative overflow-hidden rounded-3xl p-8 text-white shadow-2xl shadow-primary/25 sm:p-12">
+          {/* Textura */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 opacity-20"
+            style={{
+              backgroundImage:
+                "radial-gradient(circle at 1px 1px, white 1px, transparent 0)",
+              backgroundSize: "22px 22px",
+              maskImage: "linear-gradient(to left, black, transparent 70%)",
+              WebkitMaskImage:
+                "linear-gradient(to left, black, transparent 70%)",
+            }}
+          />
+
+          <div className="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-lg space-y-3">
+              <h2
+                id="contact-title"
+                className="text-3xl font-bold tracking-tight sm:text-4xl"
+              >
+                Vamos trocar uma ideia?
+              </h2>
+
+              <p className="leading-relaxed text-white/85">
+                Se algum projeto chamou sua atenção ou você quer conversar
+                sobre uma ideia, entre em contato.
+              </p>
+            </div>
+
+            <Link
+              to="/contato"
+              className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-[oklch(0.3_0.12_265)] shadow-lg transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              Vamos trocar uma ideia?
-            </h2>
-
-            <p className="leading-relaxed text-muted-foreground">
-              Se algum projeto chamou sua atenção ou você quer conversar sobre
-              uma ideia, entre em contato.
-            </p>
+              Falar comigo
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </Link>
           </div>
-
-          <Link
-            to="/contato"
-            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-          >
-            Falar comigo
-            <ArrowUpRight className="size-4" aria-hidden="true" />
-          </Link>
         </div>
       </section>
     </main>

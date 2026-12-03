@@ -75,24 +75,24 @@ export default function Contact() {
   }
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6 md:py-20">
+    <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20">
       <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <section aria-labelledby="contact-title" className="space-y-6">
           <div
             aria-hidden="true"
-            className="flex size-12 items-center justify-center rounded-2xl bg-secondary text-secondary-foreground"
+            className="bg-brand flex size-12 items-center justify-center rounded-2xl text-white shadow-lg shadow-primary/30"
           >
             <MessageSquare className="size-6" />
           </div>
 
           <div className="space-y-4">
-            <p className="text-sm font-medium text-muted-foreground">CONTATO</p>
+            <p className="eyebrow">Contato</p>
 
             <h1
               id="contact-title"
-              className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl"
+              className="text-4xl font-bold tracking-tighter md:text-6xl"
             >
-              Vamos conversar?
+              Vamos <span className="text-brand">conversar</span>?
             </h1>
 
             <p className="max-w-lg leading-relaxed text-muted-foreground">
@@ -124,7 +124,7 @@ export default function Contact() {
 
         <section
           aria-labelledby="form-title"
-          className="min-w-0 rounded-2xl border border-border bg-card p-5 text-card-foreground sm:p-8"
+          className="min-w-0 rounded-3xl border border-border bg-card p-5 text-card-foreground shadow-xl shadow-primary/5 sm:p-8"
         >
           <h2 id="form-title" className="text-xl font-semibold">
             Sua mensagem
@@ -289,7 +289,7 @@ export default function Contact() {
             <Button
               type="submit"
               disabled={isSubmitting || !siteKey || !turnstileToken}
-              className="min-h-12 w-full sm:w-auto sm:px-6"
+              className="min-h-12 w-full rounded-xl px-6 font-semibold shadow-lg shadow-primary/25 sm:w-auto"
             >
               {isSubmitting ? "Enviando..." : "Enviar mensagem"}
             </Button>

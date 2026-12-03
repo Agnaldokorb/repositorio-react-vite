@@ -23,7 +23,7 @@ export default function App() {
     <div className="relative isolate min-h-screen bg-background text-foreground">
       <ErrorBoundary>
         <Suspense fallback={null}>
-          <SiteBackground speed={32} opacity={0.2} />
+          <SiteBackground />
         </Suspense>
       </ErrorBoundary>
 
@@ -34,7 +34,7 @@ export default function App() {
           <ErrorBoundary resetKey={pathname} fallback={<RouteErrorFallback />}>
             <Suspense
               fallback={
-                <main className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
+                <main className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
                   <p role="status" className="text-muted-foreground">
                     Carregando página...
                   </p>

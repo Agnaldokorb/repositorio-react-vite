@@ -1,7 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <title>AK. — Agnaldo Korb</title>
-  <rect width="32" height="32" rx="7" fill="#023070"/>
-  <path fill="#fff" fill-rule="evenodd" d="M6 22l4.1-12h3.1l4.1 12h-3l-.77-2.5H9.72L8.95 22H6zm4.45-4.8h2.35l-1.17-3.81-1.18 3.81z"/>
-  <path fill="#fff" d="M18 10h2.8v4.8l3.82-4.8H28l-4.67 5.5L28 22h-3.45l-3.13-4.53-.62.72V22H18V10z"/>
-  <circle cx="27" cy="25" r="1.5" fill="#bae6f5"/>
+  <title>AK — Agnaldo Korb</title>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3d4fd6"/>
+      <stop offset="1" stop-color="#18a9d6"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="9" fill="url(#g)"/>
+  <path fill="#fff" fill-rule="evenodd" d="M5.5 22l4.1-12h3.1l4.1 12h-3l-.77-2.5H9.22L8.45 22H5.5zm4.45-4.8h2.35l-1.17-3.81-1.18 3.81z"/>
+  <path fill="#fff" d="M17.5 10h2.8v4.8l3.82-4.8h3.38l-4.67 5.5L27.5 22h-3.45l-3.13-4.53-.62.72V22h-2.8V10z"/>
 </svg>

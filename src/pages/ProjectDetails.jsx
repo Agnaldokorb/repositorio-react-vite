@@ -13,7 +13,7 @@ export default function ProjectDetails() {
 
   if (loading) {
     return (
-      <main className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
+      <main className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div
           role="status"
           className="flex items-center gap-2 text-muted-foreground"
@@ -29,7 +29,7 @@ export default function ProjectDetails() {
 
   if (error) {
     return (
-      <main className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
+      <main className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <p role="alert" className="text-destructive">
           {error}
         </p>
@@ -45,7 +45,7 @@ export default function ProjectDetails() {
 
   return (
     <main>
-      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 md:py-20">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20">
         <Link
           to="/projetos"
           className="mb-8 inline-flex min-h-11 items-center gap-2 rounded-lg text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
@@ -55,7 +55,9 @@ export default function ProjectDetails() {
         </Link>
 
         <div className="max-w-3xl space-y-6">
-          <h1 className="text-3xl font-bold tracking-tight md:text-5xl">
+          <p className="eyebrow">Projeto</p>
+
+          <h1 className="text-4xl font-bold tracking-tighter md:text-6xl">
             {project.title}
           </h1>
 
@@ -78,7 +80,7 @@ export default function ProjectDetails() {
             {project.technologies.map((technology) => (
               <li
                 key={technology}
-                className="rounded-full bg-secondary px-3 py-1 text-sm text-secondary-foreground"
+                className="rounded-md border border-border bg-card px-2.5 py-1 font-mono text-xs text-muted-foreground"
               >
                 {technology}
               </li>
@@ -86,7 +88,7 @@ export default function ProjectDetails() {
           </ul>
 
           <section className="space-y-4 border-t border-border pt-8">
-            <h2 className="text-2xl font-semibold">Sobre o projeto</h2>
+            <h2 className="text-2xl font-semibold tracking-tight">Sobre o projeto</h2>
 
             <p className="whitespace-pre-line leading-relaxed text-muted-foreground">
               {project.description}

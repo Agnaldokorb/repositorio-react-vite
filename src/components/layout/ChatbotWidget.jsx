@@ -157,7 +157,7 @@ export default function ChatbotWidget() {
         title="Conversar com o assistente"
         variant="default"
         size="icon-lg"
-        className="fixed z-50 size-14 rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105 hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-reduce:transition-none motion-reduce:hover:scale-100"
+        className="fixed z-50 size-14 bg-brand rounded-full text-white shadow-lg shadow-primary/40 transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-reduce:transition-none motion-reduce:hover:scale-100"
         style={{
           right: "calc(1rem + env(safe-area-inset-right, 0px))",
           bottom: "calc(1rem + env(safe-area-inset-bottom, 0px))",
@@ -183,7 +183,7 @@ export default function ChatbotWidget() {
             <div className="flex items-center gap-2">
               <span
                 aria-hidden="true"
-                className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground"
+                className="flex size-8 items-center justify-center bg-brand rounded-full text-white"
               >
                 <Bot className="size-4" />
               </span>
