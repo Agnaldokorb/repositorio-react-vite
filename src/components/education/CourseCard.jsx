@@ -49,9 +49,9 @@ export default function CourseCard({ course }) {
   const completionDate = formatCompletionDate(course.completed_at);
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card text-card-foreground">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/10">
       {completed && (
-        <div className="border-b border-border bg-muted/40">
+        <div className="border-b border-border bg-muted/50">
           {showCertificate ? (
             <a
               href={certificateUrl}
@@ -92,7 +92,14 @@ export default function CourseCard({ course }) {
       )}
 
       <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
-        <span className="inline-flex w-fit items-center gap-2 rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
+        <span
+          className={[
+            "inline-flex w-fit items-center gap-2 rounded-full px-3 py-1 text-xs font-medium",
+            completed
+              ? "bg-accent text-accent-foreground"
+              : "bg-secondary text-secondary-foreground",
+          ].join(" ")}
+        >
           {completed ? (
             <Award className="size-3.5" aria-hidden="true" />
           ) : (

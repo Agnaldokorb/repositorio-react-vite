@@ -57,14 +57,14 @@ export default function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
-      <div className="mx-auto flex h-20 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/75 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
+      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Logo />
 
         {/* Menu desktop */}
         <nav
           aria-label="Navegação principal"
-          className="hidden items-center gap-2 md:ml-auto md:flex"
+          className="hidden items-center gap-1 rounded-full border border-border/70 bg-card/60 p-1 md:ml-auto md:flex"
         >
           {navigation.map(({ to, label }) => (
             <NavLink
@@ -73,13 +73,13 @@ export default function Header() {
               end={to === "/"}
               className={({ isActive }) =>
                 [
-                  "inline-flex min-h-11 items-center rounded-lg px-4",
+                  "inline-flex min-h-9 items-center rounded-full px-4",
                   "text-sm font-medium transition-colors",
                   "focus-visible:outline-2 focus-visible:outline-offset-4",
                   "focus-visible:outline-ring",
                   isActive
-                    ? "bg-secondary text-secondary-foreground"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                    ? "bg-primary text-primary-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground",
                 ].join(" ")
               }
             >
@@ -94,7 +94,7 @@ export default function Header() {
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger
             aria-label="Abrir menu de navegação"
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-border transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring md:hidden"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-card/60 transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring md:hidden"
           >
             <Menu className="size-5" aria-hidden="true" />
           </SheetTrigger>
@@ -138,7 +138,7 @@ export default function Header() {
                       "transition-colors focus-visible:outline-2",
                       "focus-visible:outline-offset-2 focus-visible:outline-ring",
                       isActive
-                        ? "bg-primary text-primary-foreground"
+                        ? "bg-brand text-white"
                         : "text-muted-foreground hover:bg-muted hover:text-foreground",
                     ].join(" ")
                   }

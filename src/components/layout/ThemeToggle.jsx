@@ -47,7 +47,7 @@ export default function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={label}
       title={label}
-      className="ml-auto inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring md:ml-0"
+      className="ml-auto inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-card/60 text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring md:ml-0"
     >
       {isDark ? (
         <Sun className="size-5" aria-hidden="true" />

@@ -12,13 +12,14 @@ export default function Education() {
   const completed = courses.filter((course) => course.status === "completed");
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6 md:py-20">
+    <main className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-20">
       <header className="mb-10 max-w-2xl">
-        <div className="mb-5 inline-flex size-12 items-center justify-center rounded-2xl border border-border bg-card">
-          <GraduationCap className="size-6" aria-hidden="true" />
-        </div>
+        <p className="eyebrow mb-4">
+          <GraduationCap className="size-4" aria-hidden="true" />
+          Trajetória
+        </p>
 
-        <h1 className="text-3xl font-bold tracking-tight md:text-5xl">
+        <h1 className="text-4xl font-bold tracking-tighter md:text-6xl">
           Formação
         </h1>
 
@@ -45,7 +46,7 @@ export default function Education() {
           <section aria-labelledby="education-in-progress">
             <h2
               id="education-in-progress"
-              className="mb-6 text-2xl font-semibold tracking-tight"
+              className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight before:size-2 before:rounded-full before:bg-brand-cyan before:content-['']"
             >
               Em formação
             </h2>
@@ -66,7 +67,7 @@ export default function Education() {
           <section aria-labelledby="education-completed">
             <h2
               id="education-completed"
-              className="mb-6 text-2xl font-semibold tracking-tight"
+              className="mb-6 flex items-center gap-3 text-2xl font-semibold tracking-tight before:size-2 before:rounded-full before:bg-brand-cyan before:content-['']"
             >
               Concluídos
             </h2>

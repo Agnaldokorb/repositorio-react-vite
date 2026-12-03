@@ -80,7 +80,7 @@ export default function ProjectGallery({ images }) {
       aria-label="Galeria do projeto"
       className="w-full pb-12"
     >
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2 className="text-2xl font-semibold text-foreground">
           Imagens do projeto
         </h2>
@@ -93,7 +93,7 @@ export default function ProjectGallery({ images }) {
       </div>
 
       {staticGallery ? (
-        <ul className="mx-auto mt-6 grid max-w-5xl gap-6 px-4 sm:px-6 md:grid-cols-2">
+        <ul className="mx-auto mt-6 grid max-w-6xl gap-6 px-4 sm:px-6 md:grid-cols-2">
           {items.map((item, index) => (
             <li key={`${item.image}-${index}`}>
               <figure className="overflow-hidden rounded-2xl border border-border bg-card">
